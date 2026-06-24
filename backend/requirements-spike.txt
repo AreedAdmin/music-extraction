@@ -1,0 +1,5 @@
+# Phase 0 spike dependencies only (docs/10). The full backend will use a proper
+# pyproject in Phase 1. demucs pulls in torch + torchaudio transitively.
+demucs==4.0.1
+soundfile>=0.12
+numpy>=1.24

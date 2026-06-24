@@ -1,0 +1,34 @@
+[project]
+name = "stemme"
+version = "0.1.0"
+description = "StemMe backend — 6-stem audio separation API (see docs/10-backend-implementation-plan.md)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "redis>=5.0",
+    "boto3>=1.34",
+    "python-multipart>=0.0.9",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.1",
+]
+
+[project.optional-dependencies]
+# Tests + local server.
+dev = ["httpx>=0.27", "pytest>=8.0"]
+# Separation worker: the Demucs model + the RQ queue (prod). In dev these come
+# from the spike install (requirements-spike.txt) and the in-process thread queue.
+worker = ["demucs==4.0.1", "soundfile>=0.12", "rq>=1.16"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["stemme*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

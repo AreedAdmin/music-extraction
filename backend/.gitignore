@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Spike output (generated stems)
+spike_output/
+
+# Local dev DB + seed marker
+stemme_dev.db
+.seeded
+
+# Env
+.env
+.env.local
