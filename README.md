@@ -200,8 +200,8 @@ curl http://localhost:8000/jobs/<jobId>
 
 ## Authors
 
-- [Rohit Ravi](https://github.com/AreedAdmin)
-- [Shehab Hassani](https://github.com/rora00)
+- [Rohit Ravi](https://github.com/rora00)
+- [Shehab Hassani](https://github.com/AreedAdmin)
 
 ## License
 
