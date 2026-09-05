@@ -18,15 +18,15 @@ from stemme.storage import get_storage
 
 
 def run_separation(song_id: str, job_id: str) -> None:
-    import soundfile as sf
-
-    import stemme.ml as ml  # late import: only load torch/demucs when a job runs
-
     db = get_sessionmaker()()
     jobs = SQLJobRepository(db)
-    songs = SQLSongRepository(db)
-    storage = get_storage()
     try:
+        import soundfile as sf
+
+        import stemme.ml as ml  # late import: only load torch/demucs when a job runs
+
+        songs = SQLSongRepository(db)
+        storage = get_storage()
         jobs.set_progress(job_id, "processing", 0.05)
         song = songs.get(song_id)
         if song is None:
